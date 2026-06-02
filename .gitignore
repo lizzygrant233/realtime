@@ -1,0 +1,13 @@
+target/
+.idea/
+.m2/
+.vscode/
+*.iml
+*.log
+*.tmp
+data/
+logs/
+codex_vmware_ed25519
+codex_vmware_ed25519.pub
+*.pem
+*.key

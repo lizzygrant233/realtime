@@ -1,0 +1,31 @@
+USE ecommerce;
+
+INSERT INTO order_info VALUES
+(910001, 1, 3999.00, 'PAID', 'app', 'Guangdong', NOW() - INTERVAL 20 MINUTE, NOW()),
+(910002, 2, 5299.00, 'PAID', 'web', 'Zhejiang', NOW() - INTERVAL 18 MINUTE, NOW()),
+(910003, 3, 478.00, 'PAID', 'douyin', 'Shanghai', NOW() - INTERVAL 15 MINUTE, NOW()),
+(910004, 4, 499.00, 'CANCELLED', 'mini_program', 'Beijing', NOW() - INTERVAL 12 MINUTE, NOW()),
+(910005, 5, 178.00, 'PAID', 'xiaohongshu', 'Sichuan', NOW() - INTERVAL 10 MINUTE, NOW())
+ON DUPLICATE KEY UPDATE order_status = VALUES(order_status), updated_at = NOW();
+
+INSERT INTO order_detail VALUES
+(1, 910001, 1001, 1, 3999.00, NOW() - INTERVAL 20 MINUTE),
+(2, 910002, 1002, 1, 5299.00, NOW() - INTERVAL 18 MINUTE),
+(3, 910003, 2001, 2, 478.00, NOW() - INTERVAL 15 MINUTE),
+(4, 910004, 2002, 1, 499.00, NOW() - INTERVAL 12 MINUTE),
+(5, 910005, 3001, 2, 178.00, NOW() - INTERVAL 10 MINUTE)
+ON DUPLICATE KEY UPDATE split_amount = VALUES(split_amount);
+
+INSERT INTO payment_info VALUES
+(810001, 910001, 1, 3999.00, 'alipay', 'success', NOW() - INTERVAL 19 MINUTE, NOW() - INTERVAL 19 MINUTE, NOW()),
+(810002, 910002, 2, 5299.00, 'wechat', 'success', NOW() - INTERVAL 17 MINUTE, NOW() - INTERVAL 17 MINUTE, NOW()),
+(810003, 910003, 3, 478.00, 'alipay', 'success', NOW() - INTERVAL 14 MINUTE, NOW() - INTERVAL 14 MINUTE, NOW()),
+(810004, 910004, 4, 499.00, 'wechat', 'failed', NOW() - INTERVAL 11 MINUTE, NULL, NOW()),
+(810005, 910005, 5, 178.00, 'bank_card', 'success', NOW() - INTERVAL 9 MINUTE, NOW() - INTERVAL 9 MINUTE, NOW())
+ON DUPLICATE KEY UPDATE payment_status = VALUES(payment_status), updated_at = NOW();
+
+INSERT INTO coupon_use VALUES
+(700001, 6001, 1, 910001, 100.00, 'used', NOW() - INTERVAL 1 DAY, NOW() - INTERVAL 20 MINUTE),
+(700002, 6002, 2, 910002, 200.00, 'used', NOW() - INTERVAL 2 DAY, NOW() - INTERVAL 18 MINUTE),
+(700003, 6003, 4, 910004, 50.00, 'expired', NOW() - INTERVAL 5 DAY, NULL)
+ON DUPLICATE KEY UPDATE use_status = VALUES(use_status);

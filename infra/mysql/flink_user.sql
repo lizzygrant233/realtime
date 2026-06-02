@@ -1,0 +1,3 @@
+CREATE USER IF NOT EXISTS 'flink'@'%' IDENTIFIED BY 'flink';
+GRANT ALL PRIVILEGES ON ecommerce_ads.* TO 'flink'@'%';
+FLUSH PRIVILEGES;
